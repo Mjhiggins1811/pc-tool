@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b60o6lwrsr27e"]
+
+[ext_resource type="PackedScene" uid="uid://c4xbdo3out60q" path="res://scenes/FileTree.scn" id="1_krot7"]
+[ext_resource type="PackedScene" uid="uid://bt7ud0paoj8fy" path="res://scenes/file_editor.tscn" id="2_u4wd2"]
+
+[node name="Home" type="Control" unique_id=718577096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=613312697]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="MasterHomeHspiit" type="HSplitContainer" parent="." unique_id=280234865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FileTree" parent="MasterHomeHspiit" unique_id=764002042 instance=ExtResource("1_krot7")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="FileEditor" parent="MasterHomeHspiit" unique_id=115030018 instance=ExtResource("2_u4wd2")]
+layout_mode = 2
+size_flags_horizontal = 3

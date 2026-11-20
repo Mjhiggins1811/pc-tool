@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://w2s2aijtr6ls"]
+
+[ext_resource type="StyleBox" uid="uid://brs5cctqloap5" path="res://res/lightPanel.tres" id="1_y656x"]
+
+[node name="FileTextContent" type="MarginContainer" unique_id=1211269729]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="Panel" parent="." unique_id=18808148]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1249525898]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=657888618]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="richTextMargin" type="MarginContainer" parent="VBoxContainer/HSplitContainer" unique_id=1243343078]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/richTextMargin" unique_id=1594753989]
+layout_mode = 2
+
+[node name="richTextVbox" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/richTextMargin" unique_id=811940028]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox" unique_id=537264116]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox/MarginContainer" unique_id=259821727]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_y656x")
+
+[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox/MarginContainer" unique_id=248499288]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Preview"
+
+[node name="richTextMarginCont" type="MarginContainer" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox" unique_id=358251382]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox/richTextMarginCont" unique_id=357341700]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/HSplitContainer/richTextMargin/richTextVbox/richTextMarginCont" unique_id=1772853807]
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="textEditMargin" type="MarginContainer" parent="VBoxContainer/HSplitContainer" unique_id=16141606]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/textEditMargin" unique_id=1344168757]
+layout_mode = 2
+
+[node name="textEditVbox" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/textEditMargin" unique_id=721626720]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox" unique_id=1378830991]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox/MarginContainer" unique_id=250489733]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_y656x")
+
+[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox/MarginContainer" unique_id=39976588]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Edit"
+
+[node name="textEditMarginContainer" type="MarginContainer" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox" unique_id=1664679027]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox/textEditMarginContainer" unique_id=291980710]
+layout_mode = 2
+
+[node name="RichTextLabel" type="TextEdit" parent="VBoxContainer/HSplitContainer/textEditMargin/textEditVbox/textEditMarginContainer" unique_id=2045943895]
+layout_mode = 2
+
+[node name="BottomRow" type="MarginContainer" parent="VBoxContainer" unique_id=536870107]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/BottomRow" unique_id=1616875409]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_y656x")
+
+[node name="BottomRowInnerMargin" type="MarginContainer" parent="VBoxContainer/BottomRow" unique_id=1476024610]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="BottomRowHbox" type="HBoxContainer" parent="VBoxContainer/BottomRow/BottomRowInnerMargin" unique_id=825956684]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/BottomRow/BottomRowInnerMargin/BottomRowHbox" unique_id=728671379]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+text = "    Save    "

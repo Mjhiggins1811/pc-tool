@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://bkhnr1ya6kc18"]
+
+[ext_resource type="StyleBox" uid="uid://brs5cctqloap5" path="res://res/lightPanel.tres" id="1_1ffn0"]
+[ext_resource type="PackedScene" uid="uid://b2xwvmpc3t5c8" path="res://scenes/meta_data_item.tscn" id="2_32ajy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32ajy"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.3832183, 0.38321835, 0.38321826, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="FileSettings" type="MarginContainer" unique_id=772491485]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="background" type="Panel" parent="." unique_id=332151456]
+layout_mode = 2
+
+[node name="FileSettingsVbox" type="VBoxContainer" parent="." unique_id=149234213]
+layout_mode = 2
+
+[node name="GeneralSettingsMargin" type="MarginContainer" parent="FileSettingsVbox" unique_id=466594009]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/GeneralSettingsMargin" unique_id=2119226942]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_1ffn0")
+
+[node name="GeneralSettingsVbox" type="VBoxContainer" parent="FileSettingsVbox/GeneralSettingsMargin" unique_id=751319772]
+layout_mode = 2
+
+[node name="title" type="MarginContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox" unique_id=1090301290]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/title" unique_id=181874460]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/title" unique_id=1408240453]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "General"
+
+[node name="nameMargin" type="MarginContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox" unique_id=1820319020]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="NameHbox" type="HBoxContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/nameMargin" unique_id=1139258198]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/nameMargin/NameHbox" unique_id=1536704544]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name"
+
+[node name="nameLineEdit" type="LineEdit" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/nameMargin/NameHbox" unique_id=1708013209]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TypeMargin" type="MarginContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox" unique_id=1432051777]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TypeHbox" type="HBoxContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/TypeMargin" unique_id=1021850017]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/TypeMargin/TypeHbox" unique_id=1847137534]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Type"
+
+[node name="typeOptionBox" type="OptionButton" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/TypeMargin/TypeHbox" unique_id=2057646753]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="hiddenMargin" type="MarginContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox" unique_id=702127699]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="hiddenHbox" type="HBoxContainer" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/hiddenMargin" unique_id=2003690307]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/hiddenMargin/hiddenHbox" unique_id=32395514]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Is Hidden"
+
+[node name="hiddenCheck" type="CheckButton" parent="FileSettingsVbox/GeneralSettingsMargin/GeneralSettingsVbox/hiddenMargin/hiddenHbox" unique_id=812335309]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="SecuritySettingsMargin" type="MarginContainer" parent="FileSettingsVbox" unique_id=429962268]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/SecuritySettingsMargin" unique_id=1087049162]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_1ffn0")
+
+[node name="GeneralSettingsVbox" type="VBoxContainer" parent="FileSettingsVbox/SecuritySettingsMargin" unique_id=248733557]
+layout_mode = 2
+
+[node name="title" type="MarginContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox" unique_id=273054089]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/title" unique_id=1379492124]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/title" unique_id=170201986]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Security"
+
+[node name="hasSecMargin" type="MarginContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox" unique_id=492206406]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="hasSecHbox" type="HBoxContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/hasSecMargin" unique_id=1197914194]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/hasSecMargin/hasSecHbox" unique_id=1360638731]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Is Hidden"
+
+[node name="hasSecCheck" type="CheckButton" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/hasSecMargin/hasSecHbox" unique_id=2120232782]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="secLevelMargin" type="MarginContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox" unique_id=557066547]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="secLevelHbox" type="HBoxContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/secLevelMargin" unique_id=2073293011]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/secLevelMargin/secLevelHbox" unique_id=1910859170]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Level"
+
+[node name="secLevelSpinBox" type="SpinBox" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/secLevelMargin/secLevelHbox" unique_id=2134996253]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UserMargin" type="MarginContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox" unique_id=956433783]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="userHbox" type="HBoxContainer" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/UserMargin" unique_id=1799617556]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/UserMargin/userHbox" unique_id=689703300]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "User"
+
+[node name="userOptionBox" type="OptionButton" parent="FileSettingsVbox/SecuritySettingsMargin/GeneralSettingsVbox/UserMargin/userHbox" unique_id=1805279859]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MetaDataMargin" type="MarginContainer" parent="FileSettingsVbox" unique_id=868267454]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/MetaDataMargin" unique_id=701246042]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_1ffn0")
+
+[node name="MetaData" type="VBoxContainer" parent="FileSettingsVbox/MetaDataMargin" unique_id=503052584]
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "Meta Data"
+
+[node name="title" type="MarginContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData" unique_id=105342079]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="FileSettingsVbox/MetaDataMargin/MetaData/title" unique_id=510031704]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="FileSettingsVbox/MetaDataMargin/MetaData/title" unique_id=2140738947]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Meta Data"
+
+[node name="MeteList" type="MarginContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData" unique_id=1285636862]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="MeteListPanel" type="Panel" parent="FileSettingsVbox/MetaDataMargin/MetaData/MeteList" unique_id=1483875050]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_32ajy")
+
+[node name="MeteListVbox" type="VBoxContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData/MeteList" unique_id=698630471]
+layout_mode = 2
+
+[node name="MetaDataItem" parent="FileSettingsVbox/MetaDataMargin/MetaData/MeteList/MeteListVbox" unique_id=1301355219 instance=ExtResource("2_32ajy")]
+layout_mode = 2
+
+[node name="AddMeta" type="MarginContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData" unique_id=951355423]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="MeteListPanel" type="Panel" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta" unique_id=768405265]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("1_1ffn0")
+
+[node name="MeteListInnerMarg" type="MarginContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta" unique_id=808919444]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="MeteListHbox" type="HBoxContainer" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta/MeteListInnerMarg" unique_id=1589823771]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=470529172]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LineEdit" type="LineEdit" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=68709113]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="FileSettingsVbox/MetaDataMargin/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=464340876]
+layout_mode = 2
+text = " add "
