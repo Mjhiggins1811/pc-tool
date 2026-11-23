@@ -1,7 +1,20 @@
 [gd_scene format=3 uid="uid://b60o6lwrsr27e"]
 
 [ext_resource type="PackedScene" uid="uid://c4xbdo3out60q" path="res://scenes/FileTree.scn" id="1_krot7"]
+[ext_resource type="Script" uid="uid://c0doedj5wpshi" path="res://scripts/Home.cs" id="1_w18ys"]
 [ext_resource type="PackedScene" uid="uid://bt7ud0paoj8fy" path="res://scenes/file_editor.tscn" id="2_u4wd2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4wd2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.186459, 0.18645903, 0.18645903, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="Home" type="Control" unique_id=718577096]
 layout_mode = 3
@@ -10,8 +23,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_w18ys")
 
-[node name="Panel" type="Panel" parent="." unique_id=613312697]
+[node name="homeBackground" type="Panel" parent="." unique_id=613312697]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,8 +33,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_u4wd2")
 
-[node name="MasterHomeHspiit" type="HSplitContainer" parent="." unique_id=280234865]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=390318848]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,11 +44,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FileTree" parent="MasterHomeHspiit" unique_id=764002042 instance=ExtResource("1_krot7")]
+[node name="MenuBar" type="HBoxContainer" parent="VBoxContainer" unique_id=286008555]
+layout_mode = 2
+
+[node name="FileMenu" type="MenuButton" parent="VBoxContainer/MenuBar" unique_id=1152670652]
+unique_name_in_owner = true
+layout_mode = 2
+text = "File"
+item_count = 1
+popup/item_0/text = "Load DB.."
+popup/item_0/id = 0
+
+[node name="MasterHomeHspiit" type="HSplitContainer" parent="VBoxContainer" unique_id=280234865]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FileTree" parent="VBoxContainer/MasterHomeHspiit" unique_id=764002042 instance=ExtResource("1_krot7")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.3
 
-[node name="FileEditor" parent="MasterHomeHspiit" unique_id=115030018 instance=ExtResource("2_u4wd2")]
+[node name="FileEditor" parent="VBoxContainer/MasterHomeHspiit" unique_id=115030018 instance=ExtResource("2_u4wd2")]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=972886884]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+file_mode = 0
+access = 2

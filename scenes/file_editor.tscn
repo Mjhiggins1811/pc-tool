@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt7ud0paoj8fy"]
 
-[ext_resource type="PackedScene" uid="uid://bkhnr1ya6kc18" path="res://file_settings.tscn" id="1_edafq"]
+[ext_resource type="PackedScene" uid="uid://bkhnr1ya6kc18" path="res://scenes/file_settings.tscn" id="1_edafq"]
 [ext_resource type="PackedScene" uid="uid://w2s2aijtr6ls" path="res://scenes/file_text_content.tscn" id="2_2iqqv"]
 
 [node name="FileEditor" type="Control" unique_id=115030018]
@@ -25,13 +25,13 @@ theme_override_constants/margin_bottom = 5
 
 [node name="FileEditorTabs" type="TabContainer" parent="FileEditorMargin" unique_id=1045537452]
 layout_mode = 2
-current_tab = 1
+current_tab = 0
 
 [node name="FileSettings" parent="FileEditorMargin/FileEditorTabs" unique_id=772491485 instance=ExtResource("1_edafq")]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="FileTextContent" parent="FileEditorMargin/FileEditorTabs" unique_id=1211269729 instance=ExtResource("2_2iqqv")]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1

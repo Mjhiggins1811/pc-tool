@@ -12,8 +12,12 @@ config_version=5
 
 config/name="PC Tool"
 run/main_scene="uid://b60o6lwrsr27e"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GlobalResources="*uid://dvdtw0wet427x"
 
 [display]
 
