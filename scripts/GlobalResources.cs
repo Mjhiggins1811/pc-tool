@@ -1,4 +1,5 @@
 using Godot;
+using Microsoft.Data.Sqlite;
 using PC.Utils;
 using System;
 
@@ -10,6 +11,9 @@ public partial class GlobalResources : Node
 
     public bool Connected = false;
 
+    [Signal]
+    public delegate void ConnectionEstablishedEventHandler();
+
     public GlobalResources()
     {
         Instance = this;
@@ -17,8 +21,20 @@ public partial class GlobalResources : Node
 
     public void StartDataConnection(string dBFile)
     {
-		DataConnection = new DataAccessor($"Data Source={dBFile}");
+        try
+		{
+			DataConnection = new DataAccessor($"Data Source={dBFile}");
+		}
+		catch(SqliteException e)
+		{
+			// error in the connection
+			GD.Print($"Error opening db:\n{e}");
+            Connected = false;
+            return;
+		}
+		
+		
         Connected = true;
+        EmitSignal(SignalName.ConnectionEstablished);
     }
-    
 }
