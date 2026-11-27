@@ -6,7 +6,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "D:/Godot_Stuff/Godot Editor/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64.exe",
+            "program": "E:/Data E/Godot_Stuff/Godot Editor/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64.exe",
             "args": [
                 "--remote-debug",
                 "tcp://127.0.0.1:6007"
