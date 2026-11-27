@@ -10,7 +10,7 @@ namespace Resources
         public Dictionary<string, object> Resources
         {
             get{ return _resources; }
-            set{ _resources = value; }
+            private set{ _resources = value; }
         }
 
         public ResourceDictionary()
@@ -36,7 +36,7 @@ namespace Resources
         public List<object> Resources
         {
             get{ return _resources; }
-            set{ _resources = value; }
+            private set{ _resources = value; }
         }
 
         public ResourceList()

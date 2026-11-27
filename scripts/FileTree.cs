@@ -1,11 +1,15 @@
+using System;
 using System.Collections.Generic;
 using Godot;
-using PC.Utils;
+using PC.Models;
+using PC.Models.Interfaces;
 
 public partial class FileTree : Control
 {
 
-	Tree _tree;
+	private Tree _tree;
+	private Dictionary<int, TreeItem> _FolderIdToTreeItem = new Dictionary<int, TreeItem>();
+	private Dictionary<int, TreeItem> _FileIdToTreeItem = new Dictionary<int, TreeItem>();
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -39,9 +43,46 @@ public partial class FileTree : Control
 		foreach(int folderId in rootFolders.Keys)
 		{
 			TreeItem newItem = _tree.CreateItem();
-			
 			newItem.SetText(0, rootFolders[folderId]);
+			_FolderIdToTreeItem[folderId] = newItem;
+
+			// this need to then recurse through the tree and add folders per child - needs
+			// to interact with the view
+			
+			CreateTreeWithFolderAndFiles(folderId, newItem);
+			
 		}
 
+	}
+
+	private void CreateTreeWithFolderAndFiles(int folderId, TreeItem parentItem)
+	{
+		// get the folder (this will already exist in the tree)
+		Folder folder = (Folder)GlobalResources.Instance.DataConnection.GetFolderById(folderId);
+
+		// for each child folder, create a new tree item and recurse
+		foreach(FolderTemplate<IFolder> childFolderTemplate in folder.Folders)
+		{
+			TreeItem newItem = _tree.CreateItem(parentItem);
+			newItem.SetText(0, childFolderTemplate.Name);
+			_FolderIdToTreeItem[childFolderTemplate.Id] = newItem;
+
+			// recurse
+			CreateTreeWithFolderAndFiles(childFolderTemplate.Id, newItem);
+		}
+
+		// for each file in the folder, create a new tree item
+		foreach(Object file in folder.Files.Resources)
+		{
+			MakeFileTreeItem(file, parentItem);
+		}
+	}
+
+	private void MakeFileTreeItem<T>(T file, TreeItem parentItem)
+	{
+		IFileTemplate typedFile = (IFileTemplate)file;
+		TreeItem newItem = _tree.CreateItem(parentItem);
+		newItem.SetText(0, typedFile.Name);
+		_FileIdToTreeItem[typedFile.Id] = newItem;
 	}
 }

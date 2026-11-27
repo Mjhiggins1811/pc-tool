@@ -26,7 +26,7 @@ public partial class Home : Control
 	{
 		if(id == 0)
 		{
-			_fileDialog.PopupFileDialog();	
+			_fileDialog.PopupFileDialog();
 		}
 	}
 
