@@ -80,6 +80,8 @@ public partial class FileTree : Control
 
 	private void MakeFileTreeItem<T>(T file, TreeItem parentItem)
 	{
+		// cast to the template so we can treat it like a file without having to specify the generic parameter of IFile 
+		// (since we don't know) and we don't care about anything that relies on the generic here
 		IFileTemplate typedFile = (IFileTemplate)file;
 		TreeItem newItem = _tree.CreateItem(parentItem);
 		newItem.SetText(0, typedFile.Name);
