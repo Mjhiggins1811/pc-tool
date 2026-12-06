@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://m42bp4yl6lr7"]
 
 [ext_resource type="StyleBox" uid="uid://brs5cctqloap5" path="res://res/lightPanel.tres" id="1_18nnw"]
+[ext_resource type="Script" uid="uid://u881rd1to2hr" path="res://scripts/FolderSettings.cs" id="1_tq3y2"]
 [ext_resource type="PackedScene" uid="uid://b2xwvmpc3t5c8" path="res://scenes/meta_data_item.tscn" id="2_tq3y2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyk2l"]
@@ -26,6 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_tq3y2")
 
 [node name="Panel" type="Panel" parent="." unique_id=1528972577]
 layout_mode = 1
@@ -35,72 +37,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MasterTabs" type="TabContainer" parent="." unique_id=1591839285]
+[node name="masterVbox" type="VBoxContainer" parent="." unique_id=784176613]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="MasterTabs" type="TabContainer" parent="masterVbox" unique_id=1591839285]
+layout_mode = 2
+size_flags_vertical = 3
 current_tab = 2
 tab_0/title = "General"
 tab_1/title = "Security"
 tab_2/title = "Meta Data"
 
-[node name="GeneralSettings" type="VBoxContainer" parent="MasterTabs" unique_id=1760021392]
+[node name="GeneralSettings" type="VBoxContainer" parent="masterVbox/MasterTabs" unique_id=1760021392]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "General"
 
-[node name="NameLine" type="MarginContainer" parent="MasterTabs/GeneralSettings" unique_id=1680859035]
+[node name="NameLine" type="MarginContainer" parent="masterVbox/MasterTabs/GeneralSettings" unique_id=1680859035]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="NameLineVbox" type="HBoxContainer" parent="MasterTabs/GeneralSettings/NameLine" unique_id=1490701422]
+[node name="NameLineVbox" type="HBoxContainer" parent="masterVbox/MasterTabs/GeneralSettings/NameLine" unique_id=1490701422]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MasterTabs/GeneralSettings/NameLine/NameLineVbox" unique_id=935390641]
+[node name="Label" type="Label" parent="masterVbox/MasterTabs/GeneralSettings/NameLine/NameLineVbox" unique_id=935390641]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_stretch_ratio = 0.5
 text = "Name: "
 
-[node name="LineEdit" type="LineEdit" parent="MasterTabs/GeneralSettings/NameLine/NameLineVbox" unique_id=1333461696]
+[node name="NameLineEdit" type="LineEdit" parent="masterVbox/MasterTabs/GeneralSettings/NameLine/NameLineVbox" unique_id=1333461696]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.5
 
-[node name="SecutirySettings" type="VBoxContainer" parent="MasterTabs" unique_id=588787560]
+[node name="SecutirySettings" type="VBoxContainer" parent="masterVbox/MasterTabs" unique_id=588787560]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = "Security"
 
-[node name="HasSecLine" type="MarginContainer" parent="MasterTabs/SecutirySettings" unique_id=702709581]
+[node name="HasSecLine" type="MarginContainer" parent="masterVbox/MasterTabs/SecutirySettings" unique_id=702709581]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HasSecLineHbox" type="HBoxContainer" parent="MasterTabs/SecutirySettings/HasSecLine" unique_id=738497108]
+[node name="HasSecLineHbox" type="HBoxContainer" parent="masterVbox/MasterTabs/SecutirySettings/HasSecLine" unique_id=738497108]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MasterTabs/SecutirySettings/HasSecLine/HasSecLineHbox" unique_id=1088551817]
+[node name="Label" type="Label" parent="masterVbox/MasterTabs/SecutirySettings/HasSecLine/HasSecLineHbox" unique_id=1088551817]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Security"
 
-[node name="CheckButton" type="CheckButton" parent="MasterTabs/SecutirySettings/HasSecLine/HasSecLineHbox" unique_id=376811781]
+[node name="HasSecCheckButton" type="CheckButton" parent="masterVbox/MasterTabs/SecutirySettings/HasSecLine/HasSecLineHbox" unique_id=376811781]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 
-[node name="SecSettings" type="MarginContainer" parent="MasterTabs/SecutirySettings" unique_id=1893321491]
+[node name="SecSettings" type="MarginContainer" parent="masterVbox/MasterTabs/SecutirySettings" unique_id=1893321491]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -108,51 +116,53 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Panel" type="Panel" parent="MasterTabs/SecutirySettings/SecSettings" unique_id=765703556]
+[node name="Panel" type="Panel" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings" unique_id=765703556]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fyk2l")
 
-[node name="SecSettingsInnerMargin" type="MarginContainer" parent="MasterTabs/SecutirySettings/SecSettings" unique_id=834338755]
+[node name="SecSettingsInnerMargin" type="MarginContainer" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings" unique_id=834338755]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="SecSettingsVbox" type="VBoxContainer" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin" unique_id=1406544132]
+[node name="SecSettingsVbox" type="VBoxContainer" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin" unique_id=1406544132]
 layout_mode = 2
 
-[node name="LevelSecLine" type="HBoxContainer" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox" unique_id=1064455397]
+[node name="LevelSecLine" type="HBoxContainer" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox" unique_id=1064455397]
 layout_mode = 2
 
-[node name="LevelSecLabel" type="Label" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/LevelSecLine" unique_id=794072040]
+[node name="LevelSecLabel" type="Label" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/LevelSecLine" unique_id=794072040]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Level"
 
-[node name="LevelSecSpinBox" type="SpinBox" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/LevelSecLine" unique_id=2108549863]
+[node name="LevelSecSpinBox" type="SpinBox" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/LevelSecLine" unique_id=2108549863]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="UserSecLine" type="HBoxContainer" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox" unique_id=86185996]
+[node name="UserSecLine" type="HBoxContainer" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox" unique_id=86185996]
 layout_mode = 2
 
-[node name="UserSecLabel" type="Label" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/UserSecLine" unique_id=1928519347]
+[node name="UserSecLabel" type="Label" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/UserSecLine" unique_id=1928519347]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "User"
 
-[node name="UserSecOptionButton" type="OptionButton" parent="MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/UserSecLine" unique_id=1892271219]
+[node name="UserSecOptionButton" type="OptionButton" parent="masterVbox/MasterTabs/SecutirySettings/SecSettings/SecSettingsInnerMargin/SecSettingsVbox/UserSecLine" unique_id=1892271219]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MetaData" type="VBoxContainer" parent="MasterTabs" unique_id=211619275]
+[node name="MetaData" type="VBoxContainer" parent="masterVbox/MasterTabs" unique_id=211619275]
 layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "Meta Data"
 
-[node name="MeteList" type="MarginContainer" parent="MasterTabs/MetaData" unique_id=1850036833]
+[node name="MeteList" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData" unique_id=1850036833]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -160,46 +170,59 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListPanel" type="Panel" parent="MasterTabs/MetaData/MeteList" unique_id=47085757]
+[node name="MeteListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/MeteList" unique_id=47085757]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("1_18nnw")
 
-[node name="MeteListVbox" type="VBoxContainer" parent="MasterTabs/MetaData/MeteList" unique_id=750535359]
+[node name="MeteListVbox" type="VBoxContainer" parent="masterVbox/MasterTabs/MetaData/MeteList" unique_id=750535359]
 layout_mode = 2
 
-[node name="MetaDataItem" parent="MasterTabs/MetaData/MeteList/MeteListVbox" unique_id=1842374686 instance=ExtResource("2_tq3y2")]
+[node name="MetaDataItem" parent="masterVbox/MasterTabs/MetaData/MeteList/MeteListVbox" unique_id=1842374686 instance=ExtResource("2_tq3y2")]
 layout_mode = 2
 
-[node name="AddMeta" type="MarginContainer" parent="MasterTabs/MetaData" unique_id=1393280718]
+[node name="AddMeta" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData" unique_id=1393280718]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListPanel" type="Panel" parent="MasterTabs/MetaData/AddMeta" unique_id=1635109492]
+[node name="MeteListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1635109492]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("1_18nnw")
 
-[node name="MeteListInnerMarg" type="MarginContainer" parent="MasterTabs/MetaData/AddMeta" unique_id=1204187305]
+[node name="MeteListInnerMarg" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1204187305]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListHbox" type="HBoxContainer" parent="MasterTabs/MetaData/AddMeta/MeteListInnerMarg" unique_id=450368770]
+[node name="MeteListHbox" type="HBoxContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg" unique_id=450368770]
 layout_mode = 2
 
-[node name="OptionButton" type="OptionButton" parent="MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1251974681]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LineEdit" type="LineEdit" parent="MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=858212031]
+[node name="OptionButton" type="OptionButton" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1251974681]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Button" type="Button" parent="MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1747739257]
+[node name="LineEdit" type="LineEdit" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=858212031]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1747739257]
 layout_mode = 2
 text = " add "
+
+[node name="saveButtonMargin" type="MarginContainer" parent="masterVbox" unique_id=428549070]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="saveButton" type="Button" parent="masterVbox/saveButtonMargin" unique_id=2007805791]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "save"

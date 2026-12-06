@@ -1,13 +1,18 @@
 using Godot;
 using Microsoft.Data.Sqlite;
 using PC.Utils;
+using PC.Models;
 using System;
+using PC.Models.Interfaces;
 
 public partial class GlobalResources : Node
 {
     public static GlobalResources Instance { get; private set; }
 
     public DataAccessor DataConnection { get; private set; }
+
+    public IFolder SelectedFolder { get; set; }
+    
 
     public bool Connected = false;
 

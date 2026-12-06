@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using Godot;
 using PC.Models;
 using PC.Models.Interfaces;
@@ -8,15 +9,18 @@ public partial class FileTree : Control
 {
 
 	private Tree _tree;
-	private Dictionary<int, TreeItem> _FolderIdToTreeItem = new Dictionary<int, TreeItem>();
-	private Dictionary<int, TreeItem> _FileIdToTreeItem = new Dictionary<int, TreeItem>();
+	private Dictionary<TreeItem, int> _treeItemToFolderId = new Dictionary<TreeItem, int>();
+	private Dictionary<TreeItem, int> _treeItemToFileId = new Dictionary<TreeItem, int>();
+	private FolderSettings _folderSettings;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_tree = GetNode<Tree>("%Tree");
+		_folderSettings = GetNode<FolderSettings>("%FolderSettings");
 
 		GlobalResources.Instance.ConnectionEstablished += PopulateTree;
+		_tree.ItemSelected += SelectItem;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,7 +48,7 @@ public partial class FileTree : Control
 		{
 			TreeItem newItem = _tree.CreateItem();
 			newItem.SetText(0, rootFolders[folderId]);
-			_FolderIdToTreeItem[folderId] = newItem;
+			_treeItemToFolderId[newItem] = folderId;
 
 			// this need to then recurse through the tree and add folders per child - needs
 			// to interact with the view
@@ -65,7 +69,7 @@ public partial class FileTree : Control
 		{
 			TreeItem newItem = _tree.CreateItem(parentItem);
 			newItem.SetText(0, childFolderTemplate.Name);
-			_FolderIdToTreeItem[childFolderTemplate.Id] = newItem;
+			_treeItemToFolderId[newItem] = childFolderTemplate.Id;
 
 			// recurse
 			CreateTreeWithFolderAndFiles(childFolderTemplate.Id, newItem);
@@ -85,6 +89,23 @@ public partial class FileTree : Control
 		IFileTemplate typedFile = (IFileTemplate)file;
 		TreeItem newItem = _tree.CreateItem(parentItem);
 		newItem.SetText(0, typedFile.Name);
-		_FileIdToTreeItem[typedFile.Id] = newItem;
+		_treeItemToFileId[newItem] = typedFile.Id;
+	}
+
+	private void SelectItem()
+	{
+		// get the item and what it represents
+		TreeItem selectedItem = _tree.GetSelected();
+
+		// check if it's a folder
+		if (_treeItemToFolderId.ContainsKey(selectedItem))
+		{
+			// this is a folder so populate the folder controls
+			_folderSettings.Populate(_treeItemToFolderId[selectedItem]);
+		}
+		else if (_treeItemToFileId.ContainsKey(selectedItem))
+		{
+			// this is file so populate the file controls
+		}
 	}
 }
