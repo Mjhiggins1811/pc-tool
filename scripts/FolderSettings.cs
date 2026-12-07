@@ -7,14 +7,22 @@ using System.IO;
 public partial class FolderSettings : Control
 {
 
-	OptionButton _userSelect;
+	private OptionButton _userSelect;
+	private OptionButton _addMetaDataTypeList;
+	private VBoxContainer _metaListVBox;
+	private PackedScene _meteListItemScene;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_userSelect = GetNode<OptionButton>("%UserSecOptionButton");
+		_addMetaDataTypeList = GetNode<OptionButton>("%AddDataTypeList");
+		_metaListVBox = GetNode<VBoxContainer>("%MetaListVBox");
+
+		_meteListItemScene = GD.Load<PackedScene>("res://scenes/meta_data_item.tscn");
 
 		GlobalResources.Instance.ConnectionEstablished += PopulateUsers;
+		GlobalResources.Instance.PostConnectionGlobalDataReady += PopulateMetaDataTypes;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -35,16 +43,21 @@ public partial class FolderSettings : Control
 		GetNode<SpinBox>("%LevelSecSpinBox").Value = folder.SecurityInfo.SecurityLevel;
 		
 		// users
-		_userSelect.Select(folder.SecurityInfo.UserId);
+		_userSelect.Select(_userSelect.GetItemIndex(folder.SecurityInfo.UserId));
 
 		// set the selected folder to the object so we have something to update.
 		GlobalResources.Instance.SelectedFolder = folder;
 
-		
+		// meta data
+		PopulateMetaData(folder);
+
 	}
 
 	private void PopulateUsers()
 	{
+		// clear the user select of previous items
+		_userSelect.Clear();
+
 		// get all the users in the system
 		Dictionary<int, string> users = GlobalResources.Instance.DataConnection.GetUsers();
 
@@ -53,6 +66,39 @@ public partial class FolderSettings : Control
 		foreach(KeyValuePair<int, string> user in users)
 		{
 			_userSelect.AddItem(user.Value, user.Key);
+		}
+	}
+
+	private void PopulateMetaDataTypes()
+	{
+		// clear anything that's already there
+		_addMetaDataTypeList.Clear();
+
+		// add an 'selection prompt' option
+		_addMetaDataTypeList.AddItem("Select Data Type...", 0);
+
+		// add everything from the global type list
+		foreach(KeyValuePair<int, string> type in GlobalResources.Instance.MetaDataTypes)
+		{
+			_addMetaDataTypeList.AddItem(type.Value, type.Key);
+		}
+	}
+
+	private void PopulateMetaData(IFolder folder)
+	{
+		// clear anything that's already there
+		foreach(Node node in _metaListVBox.GetChildren())
+		{
+			node.QueueFree();
+		}
+
+		// create an item for each one and populate it
+		foreach(IMetaData entry in folder.MetaData)
+		{
+			MetaDataItem newItem = (MetaDataItem)_meteListItemScene.Instantiate();
+			_metaListVBox.AddChild(newItem);
+
+			newItem.Populate(entry.Id, entry.Value);
 		}
 	}
 }

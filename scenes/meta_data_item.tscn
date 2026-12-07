@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b2xwvmpc3t5c8"]
 
-[node name="MarginContainer" type="MarginContainer" unique_id=1301355219]
+[ext_resource type="Script" uid="uid://dsai71hnb8hrd" path="res://scripts/MetaDataItem.cs" id="1_825eo"]
+
+[node name="metaDataItem" type="MarginContainer" unique_id=1301355219]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -10,6 +12,7 @@ theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
+script = ExtResource("1_825eo")
 
 [node name="ItemHBox" type="HBoxContainer" parent="." unique_id=874013430]
 layout_mode = 2

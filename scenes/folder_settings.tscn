@@ -162,7 +162,7 @@ layout_mode = 2
 metadata/_tab_index = 2
 metadata/_tab_name = "Meta Data"
 
-[node name="MeteList" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData" unique_id=1850036833]
+[node name="MetaList" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData" unique_id=1850036833]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -170,14 +170,20 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/MeteList" unique_id=47085757]
+[node name="MetaListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/MetaList" unique_id=47085757]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("1_18nnw")
 
-[node name="MeteListVbox" type="VBoxContainer" parent="masterVbox/MasterTabs/MetaData/MeteList" unique_id=750535359]
+[node name="MetaListScroll" type="ScrollContainer" parent="masterVbox/MasterTabs/MetaData/MetaList" unique_id=796524854]
 layout_mode = 2
 
-[node name="MetaDataItem" parent="masterVbox/MasterTabs/MetaData/MeteList/MeteListVbox" unique_id=1842374686 instance=ExtResource("2_tq3y2")]
+[node name="MetaListVBox" type="VBoxContainer" parent="masterVbox/MasterTabs/MetaData/MetaList/MetaListScroll" unique_id=750535359]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MetaDataItem" parent="masterVbox/MasterTabs/MetaData/MetaList/MetaListScroll/MetaListVBox" unique_id=1842374686 instance=ExtResource("2_tq3y2")]
 layout_mode = 2
 
 [node name="AddMeta" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData" unique_id=1393280718]
@@ -187,30 +193,32 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1635109492]
+[node name="MetaListPanel" type="Panel" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1635109492]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("1_18nnw")
 
-[node name="MeteListInnerMarg" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1204187305]
+[node name="MetaListInnerMarg" type="MarginContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta" unique_id=1204187305]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="MeteListHbox" type="HBoxContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg" unique_id=450368770]
+[node name="MetaListHbox" type="HBoxContainer" parent="masterVbox/MasterTabs/MetaData/AddMeta/MetaListInnerMarg" unique_id=450368770]
 layout_mode = 2
 
-[node name="OptionButton" type="OptionButton" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1251974681]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LineEdit" type="LineEdit" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=858212031]
+[node name="AddDataTypeList" type="OptionButton" parent="masterVbox/MasterTabs/MetaData/AddMeta/MetaListInnerMarg/MetaListHbox" unique_id=1251974681]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Button" type="Button" parent="masterVbox/MasterTabs/MetaData/AddMeta/MeteListInnerMarg/MeteListHbox" unique_id=1747739257]
+[node name="AddDataTypeValueEdit" type="LineEdit" parent="masterVbox/MasterTabs/MetaData/AddMeta/MetaListInnerMarg/MetaListHbox" unique_id=858212031]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="masterVbox/MasterTabs/MetaData/AddMeta/MetaListInnerMarg/MetaListHbox" unique_id=1747739257]
 layout_mode = 2
 text = " add "
 
