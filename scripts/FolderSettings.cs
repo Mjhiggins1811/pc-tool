@@ -33,7 +33,7 @@ public partial class FolderSettings : Control
 	public void Populate(int FolderId)
 	{
 		// get the folder to populate this with
-		IFolder folder = GlobalResources.Instance.DataConnection.GetFolderById(FolderId);
+		IFolder folder = GlobalResources.Instance.DataConnection.Reader.GetFolderById(FolderId);
 
 		// name
 		GetNode<LineEdit>("%NameLineEdit").Text = folder.Name;
@@ -59,7 +59,7 @@ public partial class FolderSettings : Control
 		_userSelect.Clear();
 
 		// get all the users in the system
-		Dictionary<int, string> users = GlobalResources.Instance.DataConnection.GetUsers();
+		Dictionary<int, string> users = GlobalResources.Instance.DataConnection.Reader.GetUsers();
 
 		// add the users to the user drop down in the sec tab
 		

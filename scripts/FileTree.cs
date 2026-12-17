@@ -41,7 +41,7 @@ public partial class FileTree : Control
 		_tree.CreateItem().SetText(0, "root");
 
 		// get all the root folders
-		Dictionary<int, string> rootFolders = GlobalResources.Instance.DataConnection.GetRootFoldersIdName();
+		Dictionary<int, string> rootFolders = GlobalResources.Instance.DataConnection.Reader.GetRootFoldersIdName();
 
 		// make tree items out of them
 		foreach(int folderId in rootFolders.Keys)
@@ -62,7 +62,7 @@ public partial class FileTree : Control
 	private void CreateTreeWithFolderAndFiles(int folderId, TreeItem parentItem)
 	{
 		// get the folder (this will already exist in the tree)
-		Folder folder = (Folder)GlobalResources.Instance.DataConnection.GetFolderById(folderId);
+		Folder folder = (Folder)GlobalResources.Instance.DataConnection.Reader.GetFolderById(folderId);
 
 		// for each child folder, create a new tree item and recurse
 		foreach(FolderTemplate<IFolder> childFolderTemplate in folder.Folders)

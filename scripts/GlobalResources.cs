@@ -20,7 +20,7 @@ public partial class GlobalResources : Node
 
     public static GlobalResources Instance { get; private set; }
 
-    public DataAccessor DataConnection { get; private set; }
+    public DataBaseConnection DataConnection { get; private set; }
 
     public IFolder SelectedFolder { get; set; }
 
@@ -38,7 +38,7 @@ public partial class GlobalResources : Node
     {
         try
 		{
-			DataConnection = new DataAccessor($"Data Source={dBFile}");
+			DataConnection = new DataBaseConnection($"Data Source={dBFile}");
 		}
 		catch(SqliteException e)
 		{
@@ -62,7 +62,7 @@ public partial class GlobalResources : Node
             return;
         }
 
-        MetaDataTypes = DataConnection.GetMetaDataTypes();
+        MetaDataTypes = DataConnection.Reader.GetMetaDataTypes();
 
         // done; tell the system data is ready to be read
         EmitSignal(SignalName.PostConnectionGlobalDataReady);
